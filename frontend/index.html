@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Token Launchpad — Shardeum</title>
+    <meta name="description" content="Launch, manage, and distribute student community tokens on the Shardeum blockchain. Create tokens for clubs, rewards, and campus engagement.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+        <div class="bg-grid"></div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="nav-brand">
+            <div class="logo-icon">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="16" r="14" stroke="url(#logoGrad)" stroke-width="2.5"/>
+                    <path d="M10 16L14 20L22 12" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+                </svg>
+            </div>
+            <span class="brand-name">TokenLaunch<span class="brand-accent">pad</span></span>
+        </div>
+        <nav class="nav-links" id="navLinks">
+            <button class="nav-link active" data-tab="explore" id="nav-explore">
+                <span class="nav-icon">🏠</span> Explore
+            </button>
+            <button class="nav-link" data-tab="create" id="nav-create">
+                <span class="nav-icon">🚀</span> Create Token
+            </button>
+            <button class="nav-link" data-tab="dashboard" id="nav-dashboard">
+                <span class="nav-icon">📊</span> Dashboard
+            </button>
+            <button class="nav-link" data-tab="rewards" id="nav-rewards">
+                <span class="nav-icon">🎁</span> Rewards
+            </button>
+            <button class="nav-link" data-tab="leaderboard" id="nav-leaderboard">
+                <span class="nav-icon">🏆</span> Leaderboard
+            </button>
+            <button class="nav-link" data-tab="governance" id="nav-governance">
+                <span class="nav-icon">🗳️</span> Governance
+            </button>
+            <button class="nav-link" data-tab="analytics" id="nav-analytics">
+                <span class="nav-icon">📈</span> Analytics
+            </button>
+        </nav>
+        <div class="nav-actions">
+            <div class="network-badge" id="networkBadge">
+                <span class="network-dot"></span>
+                <span id="networkName">Not Connected</span>
+            </div>
+            <button class="btn-wallet" id="connectWallet">
+                <span class="wallet-icon">🦊</span>
+                <span id="walletText">Connect Wallet</span>
+            </button>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    </header>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- ═══════════════════════ EXPLORE TAB ═══════════════════════ -->
+        <section class="tab-content active" id="tab-explore">
+            <!-- Hero -->
+            <div class="hero">
+                <div class="hero-badge">🔥 Built on Shardeum</div>
+                <h1 class="hero-title">
+                    Student Token
+                    <span class="gradient-text">Launchpad</span>
+                </h1>
+                <p class="hero-subtitle">Create, launch, and manage community tokens for students, clubs, and campus organizations. Powered by Shardeum's EVM-compatible blockchain.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-lg" onclick="switchTab('create')">
+                        🚀 Launch Your Token
+                    </button>
+                    <button class="btn btn-outline btn-lg" onclick="switchTab('dashboard')">
+                        📊 View Dashboard
+                    </button>
+                </div>
+            </div>
+
+            <!-- Platform Stats -->
+            <div class="stats-grid" id="platformStats">
+                <div class="stat-card">
+                    <div class="stat-icon">🪙</div>
+                    <div class="stat-value" id="statTotalTokens">0</div>
+                    <div class="stat-label">Tokens Launched</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-value" id="statTotalCreators">0</div>
+                    <div class="stat-label">Active Creators</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-value" id="statTotalCampaigns">0</div>
+                    <div class="stat-label">Reward Campaigns</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⛓️</div>
+                    <div class="stat-value">Shardeum</div>
+                    <div class="stat-label">Blockchain Network</div>
+                </div>
+            </div>
+
+            <!-- Featured Tokens -->
+            <div class="section-header">
+                <h2>🔥 Recently Launched Tokens</h2>
+                <button class="btn btn-sm btn-outline" onclick="loadAllTokens()">View All</button>
+            </div>
+            <div class="token-grid" id="exploreTokenGrid">
+                <div class="empty-state">
+                    <div class="empty-icon">🪙</div>
+                    <h3>No tokens yet</h3>
+                    <p>Be the first to launch a student token!</p>
+                    <button class="btn btn-primary" onclick="switchTab('create')">Create Token</button>
+                </div>
+            </div>
+
+            <!-- Live Activity Feed -->
+            <div class="section-header">
+                <h2>⚡ Live Activity</h2>
+                <div class="live-pulse"><span class="pulse-dot"></span> Live</div>
+            </div>
+            <div class="activity-feed" id="activityFeed">
+                <div class="empty-state small">
+                    <p>Activity will appear here when tokens are created and transferred.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ CREATE TOKEN TAB ═══════════════════════ -->
+        <section class="tab-content" id="tab-create">
+            <div class="page-header">
+                <h1>🚀 Create Your Token</h1>
+                <p>Launch a new ERC-20 token for your student community, club, or organization.</p>
+            </div>
+
+            <div class="create-layout">
+                <!-- Token Form -->
+                <div class="glass-card form-card">
+                    <h2 class="card-title">Token Details</h2>
+                    <form id="createTokenForm" class="token-form">
+                        <div class="form-group">
+                            <label for="tokenName">Token Name <span class="required">*</span></label>
+                            <input type="text" id="tokenName" placeholder="e.g. Computer Science Club Token" required maxlength="50">
+                            <span class="hint">The full name of your token</span>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="tokenSymbol">Symbol <span class="required">*</span></label>
+                                <input type="text" id="tokenSymbol" placeholder="e.g. CSC" required maxlength="10" style="text-transform: uppercase;">
+                                <span class="hint">3-5 character ticker</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="tokenCategory">Category</label>
+                                <select id="tokenCategory">
+                                    <option value="Club">🏫 Club</option>
+                                    <option value="Academic">📚 Academic</option>
+                                    <option value="Sports">⚽ Sports</option>
+                                    <option value="Arts">🎨 Arts & Culture</option>
+                                    <option value="Tech">💻 Tech</option>
+                                    <option value="Social">🤝 Social</option>
+                                    <option value="Other">🌟 Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="tokenDescription">Description</label>
+                            <textarea id="tokenDescription" placeholder="Describe the purpose of your token, how it will be used..." rows="3" maxlength="500"></textarea>
+                            <span class="hint char-count"><span id="descCharCount">0</span>/500</span>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="tokenSupply">Initial Supply <span class="required">*</span></label>
+                                <input type="number" id="tokenSupply" placeholder="e.g. 1000000" required min="1">
+                                <span class="hint">Tokens minted at launch</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="tokenMaxSupply">Max Supply <span class="required">*</span></label>
+                                <input type="number" id="tokenMaxSupply" placeholder="e.g. 10000000" required min="1">
+                                <span class="hint">Maximum tokens that can ever exist</span>
+                            </div>
+                        </div>
+
+                        <div class="form-divider"></div>
+
+                        <!-- Token Preview -->
+                        <div class="token-preview">
+                            <div class="preview-header">
+                                <h3>Preview</h3>
+                            </div>
+                            <div class="preview-card" id="tokenPreview">
+                                <div class="preview-avatar" id="previewAvatar">?</div>
+                                <div class="preview-info">
+                                    <div class="preview-name" id="previewName">Your Token Name</div>
+                                    <div class="preview-symbol" id="previewSymbol">SYM</div>
+                                </div>
+                                <div class="preview-supply">
+                                    <div class="preview-supply-label">Supply</div>
+                                    <div class="preview-supply-value" id="previewSupply">0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg btn-full" id="createTokenBtn">
+                            <span class="btn-content">
+                                🚀 Launch Token
+                            </span>
+                            <span class="btn-loading" style="display:none;">
+                                <span class="spinner"></span> Deploying...
+                            </span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Info Cards -->
+                <div class="info-sidebar">
+                    <div class="glass-card info-card">
+                        <div class="info-icon">💡</div>
+                        <h3>How it works</h3>
+                        <ol class="info-list">
+                            <li>Fill in your token details</li>
+                            <li>Review the preview</li>
+                            <li>Click "Launch Token"</li>
+                            <li>Confirm the transaction in MetaMask</li>
+                            <li>Your token is live on Shardeum!</li>
+                        </ol>
+                    </div>
+                    <div class="glass-card info-card">
+                        <div class="info-icon">🔒</div>
+                        <h3>Security</h3>
+                        <p>Only you (the creator) can mint new tokens. All holders can burn their own tokens. Contracts are deployed directly to Shardeum blockchain.</p>
+                    </div>
+                    <div class="glass-card info-card">
+                        <div class="info-icon">⚡</div>
+                        <h3>Low Fees</h3>
+                        <p>Shardeum's low gas fees make launching tokens affordable. Perfect for student communities!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ DASHBOARD TAB ═══════════════════════ -->
+        <section class="tab-content" id="tab-dashboard">
+            <div class="page-header">
+                <h1>📊 Your Dashboard</h1>
+                <p>Manage your tokens, track balances, and monitor activity.</p>
+            </div>
+
+            <!-- User Stats -->
+            <div class="stats-grid small" id="userStats">
+                <div class="stat-card">
+                    <div class="stat-icon">🪙</div>
+                    <div class="stat-value" id="userTokenCount">0</div>
+                    <div class="stat-label">Tokens Created</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-value" id="userTotalHolders">0</div>
+                    <div class="stat-label">Total Holders</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-value" id="userTotalSupply">0</div>
+                    <div class="stat-label">Total Supply Minted</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📤</div>
+                    <div class="stat-value" id="userTotalTransfers">0</div>
+                    <div class="stat-label">Total Transfers</div>
+                </div>
+            </div>
+
+            <!-- My Tokens -->
+            <div class="section-header">
+                <h2>🪙 Your Tokens</h2>
+                <button class="btn btn-sm btn-primary" onclick="switchTab('create')">+ Create New</button>
+            </div>
+            <div class="token-table-wrap">
+                <table class="token-table" id="myTokensTable">
+                    <thead>
+                        <tr>
+                            <th>Token</th>
+                            <th>Supply</th>
+                            <th>Max Supply</th>
+                            <th>Holders</th>
+                            <th>Transfers</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="myTokensBody">
+                        <tr class="empty-row"><td colspan="6">Connect wallet to see your tokens</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Transfer Section -->
+            <div class="section-header">
+                <h2>💸 Transfer Tokens</h2>
+            </div>
+            <div class="glass-card">
+                <form id="transferForm" class="transfer-form">
+                    <div class="form-row triple">
+                        <div class="form-group">
+                            <label for="transferToken">Token</label>
+                            <select id="transferToken">
+                                <option value="">Select a token</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="transferTo">Recipient Address</label>
+                            <input type="text" id="transferTo" placeholder="0x...">
+                        </div>
+                        <div class="form-group">
+                            <label for="transferAmount">Amount</label>
+                            <input type="number" id="transferAmount" placeholder="0" min="0" step="any">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="transferBtn">
+                        <span class="btn-content">Send Tokens</span>
+                        <span class="btn-loading" style="display:none;"><span class="spinner"></span> Sending...</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Mint Section -->
+            <div class="section-header">
+                <h2>⛏️ Mint Tokens</h2>
+            </div>
+            <div class="glass-card">
+                <form id="mintForm" class="transfer-form">
+                    <div class="form-row triple">
+                        <div class="form-group">
+                            <label for="mintToken">Token</label>
+                            <select id="mintToken">
+                                <option value="">Select a token</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mintTo">Mint To Address</label>
+                            <input type="text" id="mintTo" placeholder="0x...">
+                        </div>
+                        <div class="form-group">
+                            <label for="mintAmount">Amount (whole tokens)</label>
+                            <input type="number" id="mintAmount" placeholder="0" min="1">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="mintBtn">
+                        <span class="btn-content">⛏️ Mint Tokens</span>
+                        <span class="btn-loading" style="display:none;"><span class="spinner"></span> Minting...</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Burn Section -->
+            <div class="section-header">
+                <h2>🔥 Burn Tokens</h2>
+            </div>
+            <div class="glass-card">
+                <form id="burnForm" class="transfer-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="burnToken">Token</label>
+                            <select id="burnToken">
+                                <option value="">Select a token</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="burnAmount">Amount (in wei)</label>
+                            <input type="number" id="burnAmount" placeholder="0" min="0" step="any">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-danger" id="burnBtn">
+                        <span class="btn-content">🔥 Burn Tokens</span>
+                        <span class="btn-loading" style="display:none;"><span class="spinner"></span> Burning...</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ REWARDS TAB ═══════════════════════ -->
+        <section class="tab-content" id="tab-rewards">
+            <div class="page-header">
+                <h1>🎁 Rewards Center</h1>
+                <p>Create reward campaigns, distribute tokens, and claim rewards.</p>
+            </div>
+
+            <!-- Active Campaigns -->
+            <div class="section-header">
+                <h2>🎯 Active Campaigns</h2>
+                <button class="btn btn-sm btn-primary" id="showCreateCampaignBtn">+ New Campaign</button>
+            </div>
+
+            <!-- Create Campaign Form (hidden by default) -->
+            <div class="glass-card campaign-form-card" id="campaignFormCard" style="display: none;">
+                <h3>Create Reward Campaign</h3>
+                <form id="createCampaignForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="campaignToken">Token</label>
+                            <select id="campaignToken"><option value="">Select token</option></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="campaignTitle">Campaign Title</label>
+                            <input type="text" id="campaignTitle" placeholder="e.g. Week 1 Engagement Reward" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="campaignDescription">Description</label>
+                        <textarea id="campaignDescription" rows="2" placeholder="Describe the campaign..."></textarea>
+                    </div>
+                    <div class="form-row triple">
+                        <div class="form-group">
+                            <label for="campaignTotal">Total Reward (in wei)</label>
+                            <input type="number" id="campaignTotal" placeholder="0" required min="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="campaignPerUser">Per User Claim (in wei)</label>
+                            <input type="number" id="campaignPerUser" placeholder="0" required min="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="campaignDuration">Duration (days)</label>
+                            <input type="number" id="campaignDuration" placeholder="7" required min="1" value="7">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" onclick="document.getElementById('campaignFormCard').style.display='none'">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="createCampaignBtn">
+                            <span class="btn-content">Create Campaign</span>
+                            <span class="btn-loading" style="display:none;"><span class="spinner"></span> Creating...</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="campaigns-grid" id="campaignsGrid">
+                <div class="empty-state">
+                    <div class="empty-icon">🎯</div>
+                    <h3>No active campaigns</h3>
+                    <p>Create a reward campaign to distribute tokens to your community.</p>
+                </div>
+            </div>
+
+            <!-- Batch Airdrop -->
+            <div class="section-header">
+                <h2>🪂 Batch Airdrop</h2>
+            </div>
+            <div class="glass-card">
+                <form id="airdropForm">
+                    <div class="form-group">
+                        <label for="airdropToken">Token</label>
+                        <select id="airdropToken"><option value="">Select token</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="airdropRecipients">Recipients & Amounts</label>
+                        <textarea id="airdropRecipients" rows="5" placeholder="One per line: address,amount (in wei)&#10;0x1234...abcd,1000000000000000000&#10;0x5678...efgh,2000000000000000000"></textarea>
+                        <span class="hint">Format: address,amount (one per line)</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="airdropBtn">
+                        <span class="btn-content">🪂 Send Airdrop</span>
+                        <span class="btn-loading" style="display:none;"><span class="spinner"></span> Sending...</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Claimable Rewards -->
+            <div class="section-header">
+                <h2>💰 Your Claimable Rewards</h2>
+            </div>
+            <div id="claimableRewards" class="claimable-grid">
+                <div class="empty-state small">
+                    <p>No pending rewards to claim.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ LEADERBOARD TAB ═══════════════════════ -->
+        <section class="tab-content" id="tab-leaderboard">
+            <div class="page-header">
+                <h1>🏆 Leaderboard</h1>
+                <p>Top token creators and most popular tokens on the platform.</p>
+            </div>
+
+            <div class="leaderboard-grid">
+                <!-- Top Tokens by Holders -->
+                <div class="glass-card">
+                    <h3 class="card-title">🥇 Top Tokens by Holders</h3>
+                    <div class="leaderboard-list" id="topByHolders">
+                        <div class="empty-state small"><p>No token data yet.</p></div>
+                    </div>
+                </div>
+                <!-- Top Tokens by Transfers -->
+                <div class="glass-card">
+                    <h3 class="card-title">🔥 Most Active (by Transfers)</h3>
+                    <div class="leaderboard-list" id="topByTransfers">
+                        <div class="empty-state small"><p>No token data yet.</p></div>
+                    </div>
+                </div>
+                <!-- Top Tokens by Supply -->
+                <div class="glass-card">
+                    <h3 class="card-title">💰 Largest Supply</h3>
+                    <div class="leaderboard-list" id="topBySupply">
+                        <div class="empty-state small"><p>No token data yet.</p></div>
+                    </div>
+                </div>
+                <!-- Top Creators -->
+                <div class="glass-card">
+                    <h3 class="card-title">👑 Top Creators</h3>
+                    <div class="leaderboard-list" id="topCreators">
+                        <div class="empty-state small"><p>No creator data yet.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ GOVERNANCE TAB ═══════════════════════ -->
+        <section class="tab-content" id="tab-governance">
+            <div class="page-header">
+                <h1>🗳️ Governance</h1>
+                <p>Create proposals and vote on community decisions. Token holders can participate based on their balance.</p>
+            </div>
+
+            <div class="section-header">
+                <h2>📝 Create Proposal</h2>
+            </div>
+            <div class="glass-card">
+                <form id="proposalForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="proposalToken">Voting Token</label>
+                            <select id="proposalToken"><option value="">Select token</option></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="proposalTitle">Proposal Title</label>
+                            <input type="text" id="proposalTitle" placeholder="e.g. Use club funds for hackathon">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="proposalDesc">Description</label>
+                        <textarea id="proposalDesc" rows="3" placeholder="Describe your proposal in detail..."></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="proposalOptions">Options (comma separated)</label>
+                            <input type="text" id="proposalOptions" placeholder="e.g. Yes, No, Abstain" value="Yes, No">
+                        </div>
+                        <div class="form-group">
+                            <label for="proposalDuration">Duration (hours)</label>
+                            <input type="number" id="proposalDuration" value="48" min="1">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="createProposalBtn">
+                        <span class="btn-content">🗳️ Create Proposal</span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="section-header">
+                <h2>📋 Active Proposals</h2>
+            </div>
+            <div class="proposals-list" id="proposalsList">
+                <div class="empty-state">
+                    <div class="empty-icon">🗳️</div>
+                    <h3>No proposals yet</h3>
+                    <p>Create the first governance proposal for your community.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ ANALYTICS TAB ═══════════════════════ -->
+        <section class="tab-content" id="tab-analytics">
+            <div class="page-header">
+                <h1>📈 Token Analytics</h1>
+                <p>Deep-dive into token metrics, distributions, and holder analysis.</p>
+            </div>
+
+            <div class="analytics-select">
+                <label for="analyticsToken">Select Token to Analyze:</label>
+                <select id="analyticsToken"><option value="">Select a token</option></select>
+                <button class="btn btn-primary btn-sm" id="analyzeBtn" onclick="analyzeToken()">Analyze</button>
+            </div>
+
+            <div id="analyticsContent" style="display: none;">
+                <!-- Token Info Card -->
+                <div class="analytics-header-card glass-card">
+                    <div class="analytics-token-avatar" id="analyticsAvatar">?</div>
+                    <div class="analytics-token-info">
+                        <h2 id="analyticsTokenName">Token Name</h2>
+                        <span class="badge" id="analyticsTokenSymbol">SYM</span>
+                        <p id="analyticsTokenDesc" class="muted"></p>
+                    </div>
+                </div>
+
+                <div class="stats-grid small">
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-value" id="analyticsTotalSupply">0</div>
+                        <div class="stat-label">Total Supply</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-value" id="analyticsMaxSupply">0</div>
+                        <div class="stat-label">Max Supply</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-value" id="analyticsHolders">0</div>
+                        <div class="stat-label">Holders</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📤</div>
+                        <div class="stat-value" id="analyticsTransfers">0</div>
+                        <div class="stat-label">Transfers</div>
+                    </div>
+                </div>
+
+                <!-- Supply Bar -->
+                <div class="glass-card">
+                    <h3 class="card-title">Supply Utilization</h3>
+                    <div class="supply-bar">
+                        <div class="supply-bar-fill" id="supplyBarFill" style="width: 0%"></div>
+                    </div>
+                    <div class="supply-bar-labels">
+                        <span>Minted: <strong id="supplyMinted">0</strong></span>
+                        <span>Remaining: <strong id="supplyRemaining">0</strong></span>
+                    </div>
+                </div>
+
+                <!-- Holder Distribution -->
+                <div class="glass-card">
+                    <h3 class="card-title">Top Holders</h3>
+                    <div class="holder-list" id="holderList">
+                        <p class="muted">Loading holders...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="brand-name">TokenLaunch<span class="brand-accent">pad</span></span>
+                <p>Student Token Launchpad on Shardeum</p>
+            </div>
+            <div class="footer-links">
+                <a href="https://shardeum.org" target="_blank">Shardeum</a>
+                <a href="https://explorer-mezame.shardeum.org" target="_blank">Explorer</a>
+                <a href="https://docs.shardeum.org" target="_blank">Docs</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Built with ❤️ on Shardeum Blockchain</p>
+        </div>
+    </footer>
+
+    <!-- Token Detail Modal -->
+    <div class="modal-overlay" id="tokenModal" style="display: none;">
+        <div class="modal glass-card">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-header">
+                <div class="modal-avatar" id="modalAvatar">?</div>
+                <div>
+                    <h2 id="modalTokenName">Token</h2>
+                    <span class="badge" id="modalTokenSymbol">SYM</span>
+                </div>
+            </div>
+            <div class="modal-body">
+                <p id="modalTokenDesc" class="muted"></p>
+                <div class="modal-stats">
+                    <div class="modal-stat">
+                        <label>Contract</label>
+                        <span id="modalTokenAddress" class="mono">0x...</span>
+                    </div>
+                    <div class="modal-stat">
+                        <label>Creator</label>
+                        <span id="modalTokenCreator" class="mono">0x...</span>
+                    </div>
+                    <div class="modal-stat">
+                        <label>Total Supply</label>
+                        <span id="modalTotalSupply">0</span>
+                    </div>
+                    <div class="modal-stat">
+                        <label>Max Supply</label>
+                        <span id="modalMaxSupply">0</span>
+                    </div>
+                    <div class="modal-stat">
+                        <label>Holders</label>
+                        <span id="modalHolders">0</span>
+                    </div>
+                    <div class="modal-stat">
+                        <label>Your Balance</label>
+                        <span id="modalBalance">0</span>
+                    </div>
+                    <div class="modal-stat">
+                        <label>Created</label>
+                        <span id="modalCreated">-</span>
+                    </div>
+                    <div class="modal-stat">
+                        <label>Category</label>
+                        <span id="modalCategory">-</span>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <a id="modalExplorerLink" href="#" target="_blank" class="btn btn-outline btn-sm">View on Explorer ↗</a>
+                    <button class="btn btn-primary btn-sm" onclick="closeModal(); switchTab('analytics');">📈 Analyze</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ethers.js v6 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.11.1/ethers.umd.min.js"></script>
+    <script src="contracts.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
